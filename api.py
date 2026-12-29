@@ -23,8 +23,6 @@ def monthly_expenses():
     monthly_totals.index = monthly_totals.index.astype(str)
     return monthly_totals.to_dict()
 
-
-
 @app.route("/expenses/predict")
 def predict():
     prediction = predict_next_month()
@@ -46,7 +44,7 @@ def expenses_summary():
     minimum = round(float(df["Amount"].min()),2)
     maximum = round(float(df["Amount"].max()),2)
 
-    return {"totals": total, "average": average, "count": count, "minimum":minimum,
+    return {"total": total, "average": average, "count": count, "minimum":minimum,
             "maximum": maximum}
 
 @app.route("/expenses/predict/categories")
